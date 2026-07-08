@@ -7,6 +7,7 @@ mod entities;
 mod error;
 mod events;
 mod gateway;
+mod interactions;
 mod register;
 mod utils;
 
@@ -43,6 +44,7 @@ async fn main() -> color_eyre::Result<()> {
 
     let db = db::connect_database(&config).await?;
     let registry = commands::build_registry();
+    let interactions = interactions::build_registry();
     let event_handlers = events::all_handlers();
 
     let ctx = Arc::new(Context {
@@ -51,6 +53,7 @@ async fn main() -> color_eyre::Result<()> {
         application_id,
         cache: InMemoryCache::new(),
         registry,
+        interactions,
         event_handlers,
         config,
     });
