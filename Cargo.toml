@@ -1,0 +1,41 @@
+[workspace]
+members = [".", "migration"]
+resolver = "2"
+
+[package]
+name = "rust-discord-bot-template"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+twilight-gateway = "0.17"
+twilight-http = "0.17"
+twilight-model = "0.17"
+twilight-util = { version = "0.17", features = ["builder"] }
+twilight-cache-inmemory = "0.17"
+twilight-interactions = "0.17"
+
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal"] }
+futures-util = "0.3"
+async-trait = "0.1"
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+
+sea-orm = { version = "1.1.20", features = [
+    "sqlx-postgres",
+    "sqlx-sqlite",
+    "runtime-tokio-rustls",
+    "macros",
+    "with-chrono",
+] }
+migration = { path = "migration" }
+
+clap = { version = "4", features = ["derive"] }
+dotenvy = "0.15"
+
+thiserror = "1"
+color-eyre = "0.6"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
