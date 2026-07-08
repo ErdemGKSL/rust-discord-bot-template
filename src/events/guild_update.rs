@@ -3,7 +3,7 @@ use twilight_gateway::{Event, EventTypeFlags};
 use crate::context::Context;
 use crate::error::BotError;
 use crate::events::EventHandler;
-use crate::guilds;
+use crate::utils::guilds;
 
 pub struct GuildUpdateHandler;
 

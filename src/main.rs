@@ -7,8 +7,8 @@ mod entities;
 mod error;
 mod events;
 mod gateway;
-mod guilds;
 mod register;
+mod utils;
 
 use std::sync::Arc;
 
@@ -55,7 +55,7 @@ async fn main() -> color_eyre::Result<()> {
         config,
     });
 
-    guilds::sync_all_guilds(&ctx).await?;
+    utils::guilds::sync_all_guilds(&ctx).await?;
 
     gateway::run(ctx).await?;
     Ok(())
